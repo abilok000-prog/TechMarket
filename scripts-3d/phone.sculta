@@ -1,0 +1,24 @@
+units("mm")
+body = box(71.5, 149.8, 8.3)
+  | bevel(vertical, 3.2, segs=6)
+  | bevel(top_rim, 0.6, segs=2)
+  | bevel(bottom_rim, 0.6, segs=2)
+  | mat("titanium", color=(0.42,0.44,0.48), metallic=1.0, roughness=0.34)
+
+screen = box(66.0, 143.0, 0.3, at=(0,0,4.2))
+  | bevel(vertical, 2.6, segs=4)
+  | mat("oled", color=(0.02,0.03,0.05), metallic=0.1, roughness=0.06)
+
+plate = box(37.0, 37.0, 1.6, at=(-15.0, 50.0, -4.4))
+  | bevel(vertical, 9.0, segs=6)
+  | mat("plate", color=(0.38,0.40,0.44), metallic=1.0, roughness=0.3)
+
+rings = [cyl(7.4, 4.0, segs=28, at=(x, y, -5.6)) for (x,y) in [(-25.2,59.6),(-4.8,59.6),(-25.2,40.4)]]
+glass = [cyl(5.4, 4.6, segs=28, at=(x, y, -5.9)) for (x,y) in [(-25.2,59.6),(-4.8,59.6),(-25.2,40.4)]]
+
+phone = body
+  | add(screen)
+  | add(plate)
+  | add(rings | mat("lens_ring", color=(0.30,0.32,0.36), metallic=1.0, roughness=0.22))
+  | add(glass | mat("lens", color=(0.03,0.04,0.07), metallic=0.4, roughness=0.05))
+  | smooth(32)

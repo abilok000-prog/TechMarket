@@ -9,6 +9,7 @@ const PRODUCTS = [
     emoji: "📱",
     badge: "hot",
     image: "https://tse4.mm.bing.net/th/id/OIP.LCfZ-oSu8BW6Rp4JnXvE1AHaEJ?w=1024&h=574&rs=1&pid=ImgDetMain&o=7&rm=3", // iPhone Style
+    model: "models/phone.glb",
     brand: "Apple",
     rating: 4.9,
     reviews: 312
@@ -51,6 +52,7 @@ const PRODUCTS = [
     emoji: "📷",
     badge: "hot",
     image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1000&auto=format&fit=crop", // Camera
+    model: "models/camera.glb",
     brand: "Sony",
     rating: 4.9,
     reviews: 78
@@ -65,6 +67,7 @@ const PRODUCTS = [
     emoji: "📺",
     badge: "hot",
     image: "https://images.samsung.com/is/image/samsung/p6pim/kz_ru/qe65qn90dauxce/gallery/kz-ru-qled-qn90d-qe65qn90dauxce-541246439?$Q90_1920_1280_F_PNG$", // TV
+    model: "models/tv.glb",
     brand: "Samsung",
     rating: 4.7,
     reviews: 96
@@ -79,6 +82,7 @@ const PRODUCTS = [
     emoji: "🥽",
     badge: "hot",
     image: "https://th.bing.com/th/id/OIP.NcLwt7tlZcXZXLEYMsnKDgHaE8?w=280&h=186&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", // Vision Pro
+    model: "models/headset.glb",
     brand: "Apple",
     rating: 4.8,
     reviews: 67
@@ -93,11 +97,14 @@ const PRODUCTS = [
     emoji: "⌚",
     badge: "new",
     image: "https://images.unsplash.com/photo-1434493907317-a46b5bbe7834?q=80&w=1000&auto=format&fit=crop", // Smart Watch
+    model: "models/watch.glb",
     brand: "Apple",
     rating: 4.9,
     reviews: 118
   }
 ];
+
+if (typeof window !== 'undefined') window.PRODUCTS = PRODUCTS;
 
 const PROMO_CODES = {
   'SUPERPRICE2026': { discount: 10, label: '10% жеңілдік' },

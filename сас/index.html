@@ -161,12 +161,45 @@
   </div>
 </footer>
 
+<div class="viewer-modal" id="viewerModal" onclick="if(event.target===this)closeViewer3D()">
+  <div class="viewer-box">
+    <div class="viewer-head">
+      <div class="vh-text">
+        <div class="vh-title" id="viewerTitle">3D модель</div>
+        <div class="vh-sub" id="viewerSub"></div>
+      </div>
+      <button class="viewer-close" onclick="closeViewer3D()" aria-label="Жабу">✕</button>
+    </div>
+    <div class="viewer-stage" id="viewerStage">
+      <canvas id="viewerCanvas"></canvas>
+      <div class="viewer-status" id="viewerStatus">Модель жүктелуде…</div>
+      <div class="viewer-hint">🖱 Айналдыру үшін ұстап сүйреңіз · ⚲ Масштаб — дөңгелек / екі саусақ</div>
+    </div>
+    <div class="viewer-foot">
+      <button class="viewer-tool" id="viewerRotateBtn" onclick="toggleRotate3D()">⏸ Тоқтату</button>
+      <button class="viewer-tool" onclick="resetView3D()">⟲ Көріністі қалпына келтіру</button>
+      <div class="spacer"></div>
+      <span class="viewer-credit">Модель: Sculta · рендер: Three.js</span>
+      <button class="btn btn-primary" id="viewerAddBtn">+ Себетке қосу</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast">
   <span class="toast-icon" id="toastIcon">✅</span>
   <span id="toastMsg">Себетке қосылды!</span>
 </div>
 
 <script src="script.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.min.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="viewer.js"></script>
 <script>
 var CATEGORY_LABELS = { smartphone:'Смартфон', camera:'Камера', tv:'Теледидар', smart:'Смарт' };
 var currentCat = 'all';
@@ -229,6 +262,7 @@ function renderProducts() {
 
     html += '<div class="product-card">' +
       badgeHTML +
+      (p.model ? '<button class="view3d-btn" onclick="event.stopPropagation();openViewer3D(' + p.id + ')"><span class=\'cube\'>◈</span> 3D</button>' : '') +
       '<button class="wish-btn ' + (inWish ? 'active' : '') + '" onclick="event.stopPropagation();toggleWishlist(' + p.id + ')">❤️</button>' +
       '<div class="card-img">' + imgHTML + '</div>' +
       '<div class="card-body">' +
